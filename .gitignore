@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# macOS
+.DS_Store
+
+# Logs and temporary output
+*.log
+
+# Build and archive output
+build/
+dist/
+*.zip
