@@ -12,7 +12,7 @@ import math
 from time import perf_counter
 from typing import Callable, Optional
 
-from .rules import Board, Move, after_move, legal_moves, outcome, state_key
+from .rules import Board, Move, apply_legal_move, legal_moves, outcome, state_key
 
 
 Evaluator = Callable[[Board], float]
@@ -143,7 +143,8 @@ def _minimax(
     if perf_counter() >= deadline:
         raise _SearchTimeout
 
-    result = outcome(board, is_attacker, seen)
+    moves = legal_moves(board, is_attacker)
+    result = outcome(board, is_attacker, seen, moves)
     if result is not None:
         return _terminal_score(result, root_is_attacker, depth)
 
@@ -154,8 +155,10 @@ def _minimax(
     seen.add(key)
 
     successors: list[tuple[int, Move, Board]] = []
-    for move in legal_moves(board, is_attacker):
-        child = after_move(board, is_attacker, move)
+    for move in moves:
+        if perf_counter() >= deadline:
+            raise _SearchTimeout
+        child = apply_legal_move(board, move)
         order_key = (
             _move_order_key(board, is_attacker, move, child)
             if order_moves
@@ -220,7 +223,7 @@ def _root_search(
     for move in moves:
         if perf_counter() >= deadline:
             raise _SearchTimeout
-        child = after_move(board, is_attacker, move)
+        child = apply_legal_move(board, move)
         order_key = (
             _move_order_key(board, is_attacker, move, child)
             if order_moves

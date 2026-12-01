@@ -44,6 +44,16 @@ class OutcomeTests(unittest.TestCase):
 
         self.assertEqual(outcome(board, False, set()), "draw")
 
+    def test_precomputed_empty_move_list_is_draw(self) -> None:
+        board = empty_board()
+        board[1][1] = "K"
+        board[0][1] = "A"
+        board[1][0] = "A"
+        board[1][2] = "A"
+        board[2][1] = "A"
+
+        self.assertEqual(outcome(board, False, set(), []), "draw")
+
     def test_repeated_board_and_turn_is_draw(self) -> None:
         board = official_initial_board()
         seen = {state_key(board, True)}

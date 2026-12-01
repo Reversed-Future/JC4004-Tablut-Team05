@@ -3,7 +3,7 @@
 from copy import deepcopy
 import unittest
 
-from tablut_bot import after_move, legal_moves
+from tablut_bot import after_move, apply_legal_move, legal_moves
 from tablut_bot.rules import _move_without_captures
 
 from probe_support import official_board, official_initial_board
@@ -74,6 +74,17 @@ class AfterMoveTests(unittest.TestCase):
                 official = official_board()
                 self.assertTrue(official.make_move(False, move), move)
                 self.assertEqual(after_move(board, False, move), official.board)
+
+    def test_apply_legal_move_matches_validated_transition(self) -> None:
+        board = official_initial_board()
+
+        for is_attacker in (True, False):
+            for move in legal_moves(board, is_attacker):
+                with self.subTest(is_attacker=is_attacker, move=move):
+                    self.assertEqual(
+                        apply_legal_move(board, move),
+                        after_move(board, is_attacker, move),
+                    )
 
 
 if __name__ == "__main__":

@@ -38,7 +38,11 @@ def after_move(board, is_attacker, move):
     """Return a new board after movement and all captures."""
 
 
-def outcome(board, is_attacker_next, seen):
+def apply_legal_move(board, move):
+    """Apply a move already obtained from legal_moves(), without revalidation."""
+
+
+def outcome(board, is_attacker_next, seen, available_moves=None):
     """Return 'A', 'D', 'draw', or None."""
 
 
@@ -54,10 +58,8 @@ from Team05 import Player
 player = Player()
 ```
 
-`Player.play_attacker()` and `Player.play_defender()` currently return the first
-legal move so the search module can replace the selection strategy without
-changing the referee interface.
-```
+`Player.play_attacker()` and `Player.play_defender()` use iterative-deepening
+alpha-beta search and return a legal fallback if search fails or times out.
 
 ## Invariants
 
@@ -69,6 +71,9 @@ changing the referee interface.
 6. Repetition includes both board layout and the side to move.
 7. Search history is local to one search path.
 8. Every generated move must be accepted by the official referee.
+9. `apply_legal_move()` must only be called with a move from `legal_moves()`.
+10. `available_moves` may be passed to `outcome()` only when it is the complete
+    legal move list for `is_attacker_next`.
 
 ## Official Baselines
 

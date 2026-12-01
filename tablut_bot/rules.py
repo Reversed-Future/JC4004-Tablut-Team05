@@ -190,6 +190,14 @@ def after_move(
     if not is_legal_move(board, is_attacker, move):
         raise ValueError(f"Illegal move: {move}")
 
+    return apply_legal_move(board, move)
+
+
+def apply_legal_move(
+    board: Board,
+    move: Move,
+) -> List[List[str]]:
+    """Apply a move that the caller already obtained from legal_moves()."""
     new_board = _move_without_captures(board, move)
     return _apply_captures(new_board, move[1][0], move[1][1])
 
@@ -203,8 +211,13 @@ def outcome(
     board: Board,
     is_attacker_next: bool,
     seen: Collection[StateKey],
+    available_moves: Optional[Collection] = None,
 ) -> Optional[str]:
-    """Return 'A', 'D', 'draw', or None for an unfinished game."""
+    """Return 'A', 'D', 'draw', or None for an unfinished game.
+
+    available_moves may be supplied by a search that has already generated the
+    legal moves for is_attacker_next.
+    """
     king_found = False
     attacker_count = 0
 
@@ -224,7 +237,12 @@ def outcome(
         return "A"
     if attacker_count < 2:
         return "D"
-    if not legal_moves(board, is_attacker_next):
+    moves = (
+        legal_moves(board, is_attacker_next)
+        if available_moves is None
+        else available_moves
+    )
+    if not moves:
         return "draw"
     if state_key(board, is_attacker_next) in seen:
         return "draw"
