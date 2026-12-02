@@ -92,7 +92,7 @@ These tests are run with:
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-The full development suite currently passes 55 tests. A complete self-play game
+The full development suite currently passes 57 tests. A complete self-play game
 under the official referee also finishes without an illegal move, exception, or
 time forfeit.
 
@@ -123,10 +123,10 @@ the real scorers will be supplied by member 3 and member 4.
 Move ordering originally counted enemy pieces with a full-board scan for every
 successor.  It now checks only the four squares around the landing square,
 which reduced the three-ply opening benchmark from about 12.2 seconds to about
-5.9 seconds with pruning and ordering enabled.  The largest remaining cost is
-still `after_move()` re-validating already generated legal moves in member 1's
-rules module, which is a candidate shared optimisation for the integration
-phase.
+5.9 seconds with pruning and ordering enabled.  Member 1 subsequently added
+`apply_legal_move()` so the search no longer re-validates already generated
+moves.  With that fast path the same three-ply benchmark now completes in about
+1.2 seconds, which fits comfortably inside the per-move time allowance.
 
 ## Pending Follow-ups
 
@@ -134,7 +134,5 @@ phase.
   member 4 add those modules.
 - Measure completed search depth and wall-clock time on the release version
   once the real scorers are available.
-- Ask member 1 about a fast transition path that skips re-validation of a move
-  that was produced by `legal_moves()`.
 - Add a transposition table only after verifying that path-dependent draw
   detection remains correct.
