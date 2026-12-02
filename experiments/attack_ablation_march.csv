@@ -1,0 +1,15 @@
+variant,game,move_seconds,max_depth,winner,plies,attacker_seconds
+full,1,0.4,5,D,20,4.0
+full,2,0.6,6,D,20,6.0
+no_material,1,0.4,5,draw,57,11.61
+no_material,2,0.6,6,D,62,18.61
+no_siege,1,0.4,5,D,20,4.0
+no_siege,2,0.6,6,D,22,6.6
+no_escape,1,0.4,5,D,20,4.0
+no_escape,2,0.6,6,D,20,6.0
+no_castle,1,0.4,5,draw,23,4.8
+no_castle,2,0.6,6,draw,17,5.4
+no_shield,1,0.4,5,D,20,4.0
+no_shield,2,0.6,6,draw,17,5.4
+none,1,0.4,5,D,14,2.8
+none,2,0.6,6,D,14,4.2

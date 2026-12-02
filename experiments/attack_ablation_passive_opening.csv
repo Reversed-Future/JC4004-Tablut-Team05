@@ -1,0 +1,15 @@
+variant,defender_order,game,move_seconds,max_depth,winner,plies,attacker_seconds
+full,False,1,0.4,5,A,27,5.21
+full,False,2,0.6,6,A,27,7.81
+no_material,False,1,0.4,5,A,105,20.81
+no_material,False,2,0.6,6,A,105,31.21
+no_siege,False,1,0.4,5,A,27,5.21
+no_siege,False,2,0.6,6,A,27,7.81
+no_escape,False,1,0.4,5,A,25,4.81
+no_escape,False,2,0.6,6,A,25,7.22
+no_castle,False,1,0.4,5,A,141,28.02
+no_castle,False,2,0.6,6,A,27,7.81
+no_shield,False,1,0.4,5,A,25,4.81
+no_shield,False,2,0.6,6,A,27,7.81
+none,False,1,0.4,5,D,20,4.0
+none,False,2,0.6,6,D,20,6.0
